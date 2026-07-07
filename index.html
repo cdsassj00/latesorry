@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 첫 번째 웹페이지</title>
+  <style>
+    :root {
+      --bg1: #6a11cb;
+      --bg2: #2575fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 48px 32px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      animation: pop 0.8s ease-out;
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .emoji { font-size: 64px; display: block; margin-bottom: 16px; }
+    h1 { font-size: 30px; line-height: 1.35; margin-bottom: 12px; }
+    h1 .name { color: #ffe15c; }
+    p { font-size: 17px; line-height: 1.7; opacity: 0.95; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      background: #fff;
+      color: #2575fc;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: scale(1.05); }
+    .count { margin-top: 18px; font-size: 15px; opacity: 0.9; height: 22px; }
+    footer { margin-top: 28px; font-size: 13px; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="emoji">🚀</span>
+    <!-- 👇 아래 "홍길동" 을 여러분의 이름으로 바꿔보세요! -->
+    <h1><span class="name">홍길동</span>님의<br />첫 번째 웹페이지입니다</h1>
+    <p>
+      GitHub에 직접 올린 이 파일이<br />
+      전 세계 어디서나 볼 수 있는 웹사이트가 됩니다.<br />
+      아래 버튼을 눌러보세요 👇
+    </p>
+    <button class="btn" onclick="cheer()">축하 버튼 🎉</button>
+    <div class="count" id="count"></div>
+    <footer>Made with ❤️ &amp; GitHub</footer>
+  </main>
+
+  <script>
+    let clicks = 0;
+    const messages = [
+      "멋져요! 벌써 개발자 한 걸음 🎯",
+      "좋아요! 계속 눌러보세요 😄",
+      "우와, 손이 빠르시네요! ⚡",
+      "이제 이름도 바꿔볼까요? ✏️",
+      "완벽합니다! 강의에서 만나요 👋",
+    ];
+    function cheer() {
+      const el = document.getElementById("count");
+      el.textContent = messages[Math.min(clicks, messages.length - 1)];
+      clicks++;
+    }
+  </script>
+</body>
+</html>
