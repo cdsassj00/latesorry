@@ -3,89 +3,209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나의 첫 번째 웹페이지</title>
+  <title>🙇‍♂️ 긴급 지각 사과문</title>
   <style>
-    :root {
-      --bg1: #6a11cb;
-      --bg2: #2575fc;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: linear-gradient(135deg, var(--bg1), var(--bg2));
-      color: #fff;
-      padding: 24px;
-      text-align: center;
+      background: linear-gradient(160deg, #ffecd2 0%, #fcb69f 100%);
+      color: #2b2b2b;
+      line-height: 1.7;
+      padding: 24px 16px 60px;
     }
-    .card {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 24px;
-      padding: 48px 32px;
-      max-width: 520px;
-      width: 100%;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-      animation: pop 0.8s ease-out;
-    }
-    @keyframes pop {
-      from { opacity: 0; transform: translateY(24px) scale(0.96); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .emoji { font-size: 64px; display: block; margin-bottom: 16px; }
-    h1 { font-size: 30px; line-height: 1.35; margin-bottom: 12px; }
-    h1 .name { color: #ffe15c; }
-    p { font-size: 17px; line-height: 1.7; opacity: 0.95; margin-bottom: 24px; }
-    .btn {
+    .wrap { max-width: 640px; margin: 0 auto; }
+
+    .badge {
       display: inline-block;
-      background: #fff;
-      color: #2575fc;
+      background: #e63946;
+      color: #fff;
       font-weight: 700;
-      font-size: 16px;
-      border: none;
+      font-size: 13px;
+      letter-spacing: 1px;
+      padding: 6px 14px;
       border-radius: 999px;
-      padding: 14px 28px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
+      margin-bottom: 16px;
+      animation: blink 1.4s ease-in-out infinite;
     }
-    .btn:hover { transform: scale(1.05); }
-    .count { margin-top: 18px; font-size: 15px; opacity: 0.9; height: 22px; }
-    footer { margin-top: 28px; font-size: 13px; opacity: 0.7; }
+    @keyframes blink { 50% { opacity: 0.55; } }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    h1 .hl { color: #e63946; }
+    .sub { font-size: 16px; color: #6b5b52; margin-bottom: 28px; }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(180, 100, 60, 0.18);
+      animation: rise 0.7s ease-out both;
+    }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .photo {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .cap {
+      font-size: 14px;
+      color: #8a7a70;
+      text-align: center;
+      font-style: italic;
+    }
+    .tag {
+      display: inline-block;
+      background: #ffe3d1;
+      color: #c1440e;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    p.body { font-size: 16px; }
+    p.body + p.body { margin-top: 10px; }
+
+    .timer-card {
+      text-align: center;
+      background: #2b2b2b;
+      color: #fff;
+    }
+    .timer-card .tag { background: #444; color: #ffd6a5; }
+    #clock { font-size: 40px; font-weight: 800; letter-spacing: 2px; color: #ffd6a5; }
+    #clock small { font-size: 15px; font-weight: 400; color: #bbb; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: #e63946;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    .btn:hover { transform: scale(1.02); background: #d62839; }
+    #reaction {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #c1440e;
+      min-height: 26px;
+      margin-top: 16px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #8a7a70;
+      margin-top: 32px;
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="emoji">🚀</span>
-    <!-- 👇 아래 "홍길동" 을 여러분의 이름으로 바꿔보세요! -->
-    <h1><span class="name">홍길동</span>님의<br />첫 번째 웹페이지입니다</h1>
-    <p>
-      GitHub에 직접 올린 이 파일이<br />
-      전 세계 어디서나 볼 수 있는 웹사이트가 됩니다.<br />
-      아래 버튼을 눌러보세요 👇
-    </p>
-    <button class="btn" onclick="cheer()">축하 버튼 🎉</button>
-    <div class="count" id="count"></div>
-    <footer>Made with ❤️ &amp; GitHub</footer>
-  </main>
+  <div class="wrap">
+    <span class="badge">● LIVE · 현장 중계</span>
+    <h1>강의에 <span class="hl">5분</span>만<br />늦겠습니다 🙇‍♂️</h1>
+    <p class="sub">도착은 늦지 않는데, 바로 진행이 빠듯할 것 같아 미리 고개 숙여 사과드립니다.</p>
+
+    <!-- 증거자료 1: 정체 -->
+    <div class="card">
+      <span class="tag">📸 증거자료 1호</span>
+      <img class="photo" src="images/traffic.jpg" alt="꽉 막힌 도로" />
+      <p class="cap">"보이시나요… 이 길은 저의 의지로 움직일 수 없습니다."</p>
+    </div>
+
+    <!-- 반성하는 나 -->
+    <div class="card">
+      <span class="tag">🙇 현재 강사의 상태</span>
+      <img class="photo" src="images/me.jpg" alt="반성 중인 강사" />
+      <p class="cap">"실시간으로 반성하며 고개를 숙이고 있습니다. (진심)"</p>
+    </div>
+
+    <!-- 카운트다운 -->
+    <div class="card timer-card">
+      <span class="tag">⏱️ 강의 시작까지</span>
+      <div id="clock">05:00</div>
+      <p style="margin-top:8px; font-size:14px; color:#bbb;">
+        그동안 GitHub 가입하고 이 페이지 올리는 연습 어때요? 😉
+      </p>
+    </div>
+
+    <!-- 사과 받기 -->
+    <div class="card">
+      <p class="body" style="text-align:center; margin-bottom:16px;">
+        너그러운 마음으로 사과를 받아주시겠어요?
+      </p>
+      <button class="btn" onclick="accept()">사과 받아주기 🤝</button>
+      <div id="reaction"></div>
+    </div>
+
+    <footer>Made with 🙏 &amp; GitHub · 곧 도착합니다!</footer>
+  </div>
 
   <script>
-    let clicks = 0;
-    const messages = [
-      "멋져요! 벌써 개발자 한 걸음 🎯",
-      "좋아요! 계속 눌러보세요 😄",
-      "우와, 손이 빠르시네요! ⚡",
-      "이제 이름도 바꿔볼까요? ✏️",
-      "완벽합니다! 강의에서 만나요 👋",
+    // 5분 카운트다운
+    let remain = 5 * 60;
+    const clock = document.getElementById("clock");
+    const tick = setInterval(() => {
+      if (remain <= 0) {
+        clock.innerHTML = "곧 시작! <small>🚪 강의실 도착</small>";
+        clearInterval(tick);
+        return;
+      }
+      remain--;
+      const m = String(Math.floor(remain / 60)).padStart(2, "0");
+      const s = String(remain % 60).padStart(2, "0");
+      clock.textContent = `${m}:${s}`;
+    }, 1000);
+
+    // 사과 받기 버튼
+    const lines = [
+      "감사합니다! 최대한 빨리 달려가겠습니다 🏃‍♂️💨",
+      "역시 마음이 넓으시네요 🥹 곧 뵙겠습니다!",
+      "이 은혜, 알찬 강의로 갚겠습니다 🔥",
     ];
-    function cheer() {
-      const el = document.getElementById("count");
-      el.textContent = messages[Math.min(clicks, messages.length - 1)];
-      clicks++;
+    let i = 0;
+    function accept() {
+      const r = document.getElementById("reaction");
+      r.textContent = lines[Math.min(i, lines.length - 1)];
+      i++;
+      // 이모지 꽃가루
+      for (let k = 0; k < 14; k++) drop();
     }
+    function drop() {
+      const e = document.createElement("div");
+      e.textContent = ["🎉", "🙏", "✨", "❤️", "👏"][k5()];
+      e.style.position = "fixed";
+      e.style.left = k100() + "vw";
+      e.style.top = "-30px";
+      e.style.fontSize = 22 + k5() * 4 + "px";
+      e.style.transition = "transform 2.4s linear, opacity 2.4s";
+      e.style.zIndex = 999;
+      document.body.appendChild(e);
+      requestAnimationFrame(() => {
+        e.style.transform = `translateY(105vh) rotate(${k100() * 4}deg)`;
+        e.style.opacity = "0";
+      });
+      setTimeout(() => e.remove(), 2500);
+    }
+    function k5() { return Math.floor(Math.random() * 5); }
+    function k100() { return Math.floor(Math.random() * 100); }
   </script>
 </body>
 </html>
